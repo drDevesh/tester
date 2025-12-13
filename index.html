@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple MongoDB Form</title>
+</head>
+<body>
+
+    <h2>Enter your name</h2>
+
+    <form id="myForm">
+        <input type="text" id="name" placeholder="Enter name">
+        <button type="submit">Save</button>
+    </form>
+
+    <p id="msg"></p>
+
+    <script>
+        document.getElementById("myForm").addEventListener("submit", async function(e){
+            e.preventDefault();
+
+            const name = document.getElementById("name").value;
+
+            const res = await fetch("http://localhost:3000/add", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ name })
+            });
+
+            const data = await res.json();
+            document.getElementById("msg").innerText = data.message;
+
+            document.getElementById("name").value = "";
+        });
+    </script>
+
+</body>
+</html>
+
